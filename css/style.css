@@ -1,0 +1,509 @@
+html, body{
+    height: 100vh;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    /* background: linear-gradient(45deg, #1e3c72, #2a5298); */
+    color: rgb(0, 0, 0);
+    margin: 0px;
+    padding: 0px;
+}
+
+header{
+    width: 100%;
+    height: 7.5vh;
+    background: linear-gradient(-45deg, #4a90e2, rgb(16, 57, 110));
+    background-size: 400% 400%;
+    animation: gradienteAnimado 10s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px;
+    z-index: 1;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+}
+
+#menu-list {
+    position: absolute;
+    top: 51px;
+    left: 0;
+    /* width: 100%;
+    height: 100%; */
+    /* background-color: aqua; */
+    background: linear-gradient(-45deg, #4a90e2, rgb(16, 57, 110));
+    background-size: 400% 400%;
+    animation: gradienteAnimado 10s ease infinite;
+    box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.336);
+    z-index: 9998; /* valor alto para sobrepor tudo */
+    color: white;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    border-bottom-right-radius: 20px;
+    color:  #194b83;
+}
+
+.open#menu-list{
+    display: block;
+}
+
+#menu-list p, #menu-list p a{
+    /* list-style: none; */
+    text-decoration: none;
+    text-align: start;
+    cursor: pointer;
+    color: white;
+}
+
+@keyframes gradienteAnimado {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+#fundo1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 85vh;
+    background-color: #1e4c806b;
+}
+
+.fundoBlack#fundo1{
+    background-color: rgb(0, 0, 0);
+}
+
+#mode_icon, #menu_icon, #github_icon{
+    cursor: pointer;
+    font-size: 35px;
+    color: #ffffff;
+}
+
+#menu_icon{
+    z-index: 9999;
+}
+
+header div i, h5{
+    color: rgb(255, 255, 255);
+}
+
+.container {
+    max-width: 375px;
+    /* margin: auto; */
+    height: 70vh;
+    /* background-color: #a52323; */
+    box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.336);
+    background: linear-gradient(-45deg, rgb(111, 166, 179), rgb(65, 137, 153));
+    background-size: 400% 400%;
+    animation: gradienteAnimado 10s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+#fundoContainer {
+    /* background-color: red; */
+    width: 365px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 99%;
+}
+
+#fundoTipoP{
+    height: 4.5vh;
+    /* background-color: aqua; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#tipoP, #sequencia{
+    text-align: center;
+    width: 150px;
+    color: white;
+    /* background-color: rgba(0, 0, 0, 0); */
+    /* border-radius: 15px; */
+
+    background-color: rgba(240, 248, 255, 0);
+    font-weight: bold;
+    border: none;
+    /* border-bottom: 2px solid  rgb(103, 188, 207); */
+    border-bottom: 1px solid white;
+    color: rgb(255, 255, 255);
+}
+
+#palavra {
+    font-size: 28px;
+    letter-spacing: 10px;
+    margin: 20px 0;
+}
+
+#teclado div {
+    background-color: rgba(255, 0, 0, 0);
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+#teclado button {
+    margin: 2px;
+    padding: 1.5px;
+    cursor: pointer;
+    color: #14898d;
+    width: 31px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    aspect-ratio: 1/1.25;
+
+}
+
+button:disabled {
+    /* background-color: #4e4c4c; */
+    /* color: #aaa; */
+    cursor: not-allowed;
+}
+
+#fundoCanvas{
+    background-color: #4a91e200;
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+canvas {
+    background: rgba(255, 255, 255, 0);
+    color: rgb(255, 255, 255);
+    margin: 5px 0;
+    transform: scale(0.6);
+}
+
+#fundo1 .container #mensagem, #palavra {
+    color: white;
+}
+
+#gameOverFundo, #winFundo{
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    background-color: rgba(0, 0, 0, 0.466);
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+/* #winFundo{
+    display: flex;
+} */
+
+ #fundoRegras {
+    background-color: rgba(0, 0, 0, 0.466);
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+#fundoRegras #janelaRegras {
+    width: 360px;
+    height: 515px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+#janelaRegras #cabecalhoRegras {
+    border-top-right-radius: 9px;
+    border-top-left-radius: 9px;
+    width: 100%;
+    height:35px;
+    display: flex;
+    justify-content: center;
+    /* margin-right: 10px; */
+    text-align: center;
+    background: linear-gradient(-45deg, #4a90e2, rgb(16, 57, 110));
+    background-size: 400% 400%;
+    animation: gradienteAnimado 10s ease infinite;
+}
+
+#cabecalhoRegrasTitulo{
+    /* background-color: blueviolet; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+    font-weight: bold;
+}
+
+#cabecalhoRegrasFechar{
+    border-top-right-radius: 9px;
+    border-top-left-radius: 9px;
+    /* background-color: #14898d; */
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    position: absolute;
+    width: 360px;
+    height:36px;
+    font-size: 30px;
+    color: white;
+}
+
+#cabecalhoRegrasFechar i {
+ margin-right: 5px;
+ cursor: pointer;
+}
+
+#janelaRegras #fundoListaRegras {
+    width: 100%;
+    height: 210px ;
+    /* background-color: blue; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#conteudoRegras #textoRegras {
+    /* background-color: #14898d; */
+    margin-left: 10px;
+    margin-right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    height: 255px;
+}
+
+#textoRegras span {
+    font-size: 15px;
+}
+
+#janelaRegras #conteudoRegras {
+    /* background-color: chocolate; */
+    height: 465px;
+    margin-top: 0;
+     border-bottom-right-radius: 9px;
+    border-bottom-left-radius: 9px;
+}
+
+#janelaRegras #conteudoRegras #fundoListaRegras #listaRegras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%px;
+    width: 205px;
+    /* background-color: pink; */
+    align-items: center;
+}
+
+#listaRegras span {
+    height: 28px;
+    display: inline-block;
+    text-align: left;
+}
+
+#listaRegras .span1 {
+    /* background-color: red; */
+    /* height: 40px; */
+    /* margin-left: 4px; */
+    width: 140px;
+}
+
+#listaRegras .span2 {
+    /* background-color: aqua; */
+    /* height: 40px; */
+    width: 65px;
+}
+/* ====================== */
+
+#notificar, #notificarWin{
+    width: 350px;
+    height: 223px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+#notificar #cabecalho, #notificarWin #cabecalhoWin {
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 0px;
+    border-top-left-radius: 9px;
+    border-bottom-left-radius: 0px;
+    width: 100%;
+    height: 20%;
+    display: flex;
+    justify-content: end;
+    margin-right: 10px;
+    text-align: center;
+    background: linear-gradient(-45deg, #4a90e2, rgb(16, 57, 110));
+    background-size: 400% 400%;
+    animation: gradienteAnimado 10s ease infinite;
+}
+
+#cabecalho button, #cabecalhoWin button{
+    color: white;
+    font-weight: bold;
+    background-color: transparent;
+    width: 35px;
+    font-size: 35px;
+    text-align: center;
+    justify-content: center;
+    border-top-left-radius: 9px;
+    border: none;
+}
+
+#notificar #conteudo, #notificarWin #conteudoWin {
+    display: flex;
+}
+
+#notificarWin #conteudoWin{
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: #194b8300;
+    height: 80%;
+    border-radius: 10px;
+    color: #1e4b80;;
+}
+
+#notificar #textoNotificar{
+    width: 213px;
+    background-color: rgba(255, 0, 0, 0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* font-size: 20px; */
+    height: 160px;
+    color:  #1e4b80;
+}
+
+#gameOver, #win{
+    font-size: 33px;
+    font-weight: bolder;
+}
+
+#imagemNotificar{
+    padding: 5px;
+    background-color: rgba(127, 255, 212, 0);
+    height: 175px;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 9px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 9px;
+}
+
+#trollface{
+    width: 131px;
+}
+
+footer{
+    height: 7.5vh;
+    width: 100%;
+    background: linear-gradient(-45deg, #4a90e2, rgb(16, 57, 110));
+    background-size: 400% 400%;
+    animation: gradienteAnimado 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+
+
+#rankingPanel {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 350px;
+    height: 100%;
+    background: #111;
+    color: white;
+    padding: 20px;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    transition: right 0.4s ease;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+#rankingPanel.active {
+    right: 0;
+}
+
+#btnRanking {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.ranking-item {
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #222;
+    border-radius: 6px;
+}
+
+
+
+
+
+.modalNome {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modalNome.active {
+    display: flex;
+}
+
+.modal-content-nome {
+    background: #222;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+}
+
+
+
+.ouro {
+    border: 2px solid gold;
+}
+
+.prata {
+    border: 2px solid silver;
+}
+
+.bronze {
+    border: 2px solid #cd7f32;
+}
